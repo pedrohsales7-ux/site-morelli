@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Favoritos - Morelli</title>
+    
+    <style>
+        /* =========================================================
+           FONTES DO PROJETO
+           ========================================================= */
+        @font-face {
+            font-family: 'FonteTituloMorelli';
+            src: url('../fontes/milky.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'FonteTextoMorelli';
+            src: url('../fontes/TransformaSans-Medium.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'TransformaMix';
+            src: url('../fontes/TransformaMix_Trial-Medium-BF660ca8e10d190.otf') format('opentype');
+        }
+        /* ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            background: linear-gradient(90deg, #f6dec3 0%, #f3dec8 50%, #ebdfd3 100%);
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+                /* CABEÇALHO PADRÃO (igual ao das páginas de maiôs, toucas, óculos etc.) */
+
+        .site-header,
+        .promo-bar {
+            --azul-escuro: #004b5b;
+            --azul-menu: #00899a;
+            --azul-header: #4bb2c3;
+            --verde: #39aa98;
+            --laranja: #d99b55;
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+        }
+
+        /* CABEÇALHO */
+
+        .site-header {
+            width: 100%;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            height: 55px;
+            background-color: var(--azul-header);
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .header-main {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand img {
+            width: 110px;
+            height: auto;
+            object-fit: contain;
+        }
+
+
+        /* PESQUISA */
+
+        .search-container {
+            flex: 1;
+        }
+
+        .search-container input {
+            width: 100%;
+            height: 32px;
+            border: none;
+            outline: none;
+            border-radius: 30px;
+            background-color: #e1f3fc;
+            padding: 0 20px;
+            font-size: 13px;
+            font-family: "Transforma", Arial, sans-serif;
+            color: var(--azul-escuro);
+        }
+
+
+        /* ÍCONES */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-icon img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .profile-icon img {
+            width: 24px;
+            height: 24px;
+        }
+
+        #contador-carrinho {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            background-color: var(--laranja);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* MENU */
+
+        .main-nav {
+            width: 100%;
+            height: 35px;
+            background-color: var(--azul-menu);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 65px;
+        }
+
+        .nav-item {
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;   /* tira o sublinhado do link */
+        }
+
+        /* PROMOÇÃO */
+
+        .promo-bar {
+            width: 100%;
+            height: 32px;
+            background-color: #3aa78f;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .promo-track {
+            display: flex;
+            flex-shrink: 0;
+            width: max-content;
+            animation: passar 20s linear infinite;
+        }
+
+        .promo-bar:hover .promo-track {
+            animation-play-state: paused;
+        }
+
+        .promo-group {
+            display: flex;
+            flex-shrink: 0;
+            min-width: 100vw;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .promo-group span {
+            flex-shrink: 0;
+            padding: 0 32px;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            color: #111;
+        }
+
+        @keyframes passar {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 700px) {
+            .navbar { height: auto; padding: 12px 4%; }
+            .header-main { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+            .brand img { width: 100px; }
+            .search-container { grid-column: 1 / 3; grid-row: 2; }
+            .header-actions { gap: 10px; }
+            .main-nav { gap: 15px; height: auto; padding: 12px 5px; flex-wrap: wrap; }
+            .nav-item { font-size: 10px; }
+        }
+
+        #cartCount {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            background-color: var(--laranja);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================= BANNER HERO ================= */
+        .hero-banner {
+            width: 100%;
+            height: 440px;
+            background: linear-gradient(90deg, #1b9bb8 0%, #37bfd9 45%, #168da8 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0 0 7%;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            max-width: 480px;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'FonteTituloMorelli', sans-serif;
+            font-size: 3.1rem;
+            color: #ffffff;
+            line-height: 1.05;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            font-family: 'TransformaMix', Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #ffffff;
+            line-height: 1.5;
+            max-width: 400px;
+        }
+
+        .hero-image-area {
+            position: relative;
+            height: 100%;
+            width: 52%;
+        }
+
+        .sunburst {
+            position: absolute;
+            right: 12%;
+            top: 48%;
+            transform: translateY(-50%);
+            width: 410px;
+            height: 410px;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(130, 240, 255, 0.38) 0deg 5deg,
+                transparent 5deg 12deg
+            );
+            border-radius: 50%;
+            mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-swimmer {
+            position: absolute;
+            right: 0;
+            bottom: -14px;
+            z-index: 2;
+            height: 95%;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ================= SEÇÃO MEUS FAVORITOS ================= */
+        .favorites-section {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 55px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title-main {
+            font-family: 'FonteTituloMorelli', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 45px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #9c8e67 0%, #b89158 50%, #d8934b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title-main::after {
+            content: "";
+            display: block;
+            width: 106%;
+            height: 1.5px;
+            background: linear-gradient(90deg, #9c8e67 0%, #b89158 50%, #d8934b 100%);
+            margin: 8px -3% 0;
+        }
+
+        .favorites-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 45px 90px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 18px 20px 22px;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(166, 124, 78, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(166, 124, 78, 0.15);
+        }
+
+        .fav-heart {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #e64a33;
+            font-size: 1.25rem;
+            transition: transform 0.2s;
+            z-index: 3;
+        }
+
+        .fav-heart:hover {
+            transform: scale(1.2);
+        }
+
+        .fav-heart.unliked {
+            color: #cccccc;
+        }
+
+        .product-img-box {
+            width: 100%;
+            height: 150px;
+            background-color: #e4eef7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .product-img-box img {
+            max-width: 88%;
+            max-height: 88%;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-bottom: 3px;
+        }
+
+        .product-desc {
+            font-size: 0.65rem;
+            color: #cf9c61;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #cf9c61;
+            margin-bottom: 12px;
+        }
+
+        .btn-add-cart {
+            background-color: #c69156;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            height: 28px;
+            padding: 0 16px;
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: fit-content;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn-add-cart svg {
+            width: 14px;
+            height: 14px;
+            stroke: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #b07d44;
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.96);
+        }
+
+        /* ================= SEÇÃO TALVEZ VOCÊ GOSTE ================= */
+        .recommendations-wrapper {
+            width: 100%;
+            margin: 0 0 160px 0;
+        }
+
+        .recommendations-box {
+            width: 100%;
+            background-color: #c59155;
+            padding: 55px 6% 70px;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        .recommendations-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .recommendations-box h2 {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: #3f3d3b;
+            margin-bottom: 42px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 75px;
+        }
+
+        .rec-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 26px 22px 28px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .rec-img-box {
+            width: 100%;
+            height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .rec-img-box img {
+            max-width: 85%;
+            max-height: 92%;
+            object-fit: contain;
+        }
+
+        .rec-card .product-title {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-bottom: 4px;
+        }
+
+        .rec-card .product-desc {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 0.72rem;
+            color: #c59155;
+            margin-bottom: 8px;
+        }
+
+        .rec-card .product-price {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #c59155;
+            margin-bottom: 16px;
+        }
+
+        .rec-card .btn-add-cart {
+            width: 100%;
+            height: 30px;
+            font-size: 0.75rem;
+        }
+
+        /* ================= FOOTER / RODAPÉ ================= */
+        footer {
+            width: 100%;
+        }
+
+        .footer-main {
+            background-color: #8ccbc2;
+            padding: 28px 8% 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 10px 44px;
+        }
+
+        .footer-links a {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            color: #ffffff;
+            text-decoration: underline;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-social {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-social span {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #064454;
+            letter-spacing: 0.5px;
+        }
+
+        .social-icons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: #064454;
+        }
+
+        .btn-parcerias {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            background-color: #064454;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 7px 34px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-parcerias:hover {
+            background-color: #04313d;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo-img {
+            width: 96px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .footer-tagline {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            font-size: 0.82rem;
+            color: #064454;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            font-family: 'FonteTextoMorelli', Arial, sans-serif;
+            background-color: #3aa892;
+            text-align: center;
+            padding: 12px 10px;
+            font-size: 0.78rem;
+            color: #053830;
+            font-weight: 500;
+        }
+
+        /* Notificação Toast ao adicionar no carrinho */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #074e63;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .favorites-grid {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+            }
+            .recommendations-grid {
+                grid-template-columns: 1fr;
+                max-width: 340px;
+                margin: 0 auto;
+                gap: 30px;
+            }
+            .hero-banner {
+                flex-direction: column;
+                height: auto;
+                padding: 35px 6% 0;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 0 auto 20px;
+            }
+            .hero-image-area {
+                width: 100%;
+                height: 300px;
+            }
+            .hero-swimmer {
+                right: 50%;
+                transform: translateX(50%);
+            }
+            .nav-bar {
+                gap: 18px;
+                flex-wrap: wrap;
+                height: auto;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+<div class="site-header">
+<div class="navbar">
+<div class="header-main">
+<!-- LOGO -->
+<div class="brand">
+<a href="../landing-page/landing-page.html"><img alt="Morelli" src="../img/logo.png"/></a>
+</div>
+<!-- PESQUISA -->
+<div class="search-container">
+<input placeholder="O que você está procurando?" type="text" id="searchInput"/>
+</div>
+<!-- ÍCONES -->
+<div class="header-actions">
+<div>
+<a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+<img alt="Sacola" src="../img/icone-sacola.png"/>
+</a>
+</div>
+<div>
+<a class="header-icon" href="../carrinho/carrinho.html">
+<img alt="Carrinho" src="../img/icone-carrinho.png"/>
+<span id="cartCount">0</span>
+</a>
+</div>
+<a class="header-icon" href="../favoritos/favoritos.html" aria-label="Favoritos">
+<img alt="Favoritos" src="../img/icone-favoritos.png"/>
+</a>
+<a class="header-icon profile-icon" href="../index.html" aria-label="Minha conta">
+<img alt="Perfil" src="../img/icone-usuario.png"/>
+</a>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<div class="main-nav">
+<a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+<a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+<a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+<a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+<a class="nav-item" href="../contato/contato.html">CONTATO</a>
+</div>
+</div>
+<!-- FAIXA DE PROMOÇÃO -->
+<div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<!-- ================= BANNER OFERTAS IMPERDÍVEIS ================= -->
+    <section class="hero-banner">
+        <div class="hero-text">
+            <h1>OFERTAS<br>IMPERDÍVEIS</h1>
+            <p>
+                Equipamentos de natação, surf e esportes aquáticos feitos para quem vive o mar e a aventura. Descubra produtos de qualidade para aproveitar cada momento na água.
+            </p>
+        </div>
+
+        <div class="hero-image-area">
+            <div class="sunburst"></div>
+            <img src="../img/imagen-principal.png" alt="Nadador Morelli" class="hero-swimmer">
+        </div>
+    </section>
+
+    <!-- ================= MEUS FAVORITOS ================= -->
+    <main class="favorites-section">
+        <h2 class="section-title-main">MEUS FAVORITOS</h2>
+
+        <div class="favorites-grid" id="favoritesGrid">
+        </div>
+    </main>
+
+    <!-- ================= TALVEZ VOCÊ GOSTE ================= -->
+    <section class="recommendations-wrapper">
+        <div class="recommendations-box">
+            <div class="recommendations-inner">
+                <h2>TALVEZ VOCÊ GOSTE</h2>
+
+                <div class="recommendations-grid">
+                    <!-- Recomendação 1 -->
+                    <article class="rec-card">
+                        <div class="rec-img-box">
+                            <img src="../img/maio-preto-1.png" onerror="this.src='https://placehold.co/180x180/ffffff/222222?text=Maiô+Alça+5'" alt="Maiô alça 5 - all black sun">
+                        </div>
+                        <h3 class="product-title">Maiô alça 5 - all black sun</h3>
+                        <p class="product-desc">Suave aos treinos</p>
+                        <span class="product-price">R$150,50</span>
+                        <button class="btn-add-cart" onclick="addToCart('Maiô alça 5 - all black sun')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- Recomendação 2 -->
+                    <article class="rec-card">
+                        <div class="rec-img-box">
+                            <img src="../img/touca-2.png" onerror="this.src='https://placehold.co/180x180/ffffff/ff7b9c?text=Touca+Tecido'" alt="Touca de tecido Decalthon">
+                        </div>
+                        <h3 class="product-title">Touca de tecido Decalthon</h3>
+                        <p class="product-desc">Confortável e firme</p>
+                        <span class="product-price">R$65,40</span>
+                        <button class="btn-add-cart" onclick="addToCart('Touca de tecido Decalthon')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- Recomendação 3 -->
+                    <article class="rec-card">
+                        <div class="rec-img-box">
+                            <img src="../img/maio-preto-2.png" onerror="this.src='https://placehold.co/180x180/ffffff/222222?text=Maiô+Morelli'" alt="Maiô de natação Morelli">
+                        </div>
+                        <h3 class="product-title">Maiô de natação Morelli</h3>
+                        <p class="product-desc">Ajuste perfeito e conforto</p>
+                        <span class="product-price">R$129,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Maiô de natação Morelli')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-links">
+                <a href="#">MAIOS</a>
+                <a href="#">EQUIPAMENTOS</a>
+                <a href="#">TOUCAS</a>
+                <a href="#">ÓCULOS</a>
+            </div>
+
+            <div class="footer-social">
+                <span>NOS ACOMPANHE</span>
+                <div class="social-icons">
+                    <!-- Ícone Facebook -->
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                    <!-- Ícone Instagram -->
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </div>
+                <button class="btn-parcerias">Parcerias ></button>
+            </div>
+
+            <div class="footer-brand">
+                <img src="../img/logo.png" alt="Logo Morelli" class="footer-logo-img">
+                <span class="footer-tagline">Inspira &amp; Conecta</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Todos os Direitos reservados a Morelli ©
+        </div>
+    </footer>
+
+    <!-- Toast de feedback -->
+    <div id="toast" class="toast">Produto adicionado ao carrinho!</div>
+
+    <script>
+        let cartItems = 0;
+        try {
+            cartItems = (JSON.parse(localStorage.getItem('carrinhoMorelli')) || []).reduce((soma, item) => soma + (item.qtd || 0), 0);
+            document.getElementById('cartCount').textContent = cartItems;
+        } catch (erro) { }
+
+        function toggleFavorite(btn) {
+            btn.classList.toggle('unliked');
+            if (btn.classList.contains('unliked')) {
+                btn.textContent = '♡';
+                showToast('Item removido dos favoritos.');
+            } else {
+                btn.textContent = '♥';
+                showToast('Item adicionado aos favoritos!');
+            }
+        }
+
+        function addToCart(productName) {
+            cartItems++;
+            const badge = document.getElementById('cartCount');
+            badge.textContent = cartItems;
+            badge.classList.add('has-items');
+            showToast(`"${productName}" adicionado ao carrinho!`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            clearTimeout(toast.hideTimeout);
+            toast.hideTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Favoritos salvos pelas páginas de produtos (coração nos cards)
+        function removerFavoritoSalvo(id, card) {
+            try {
+                const lista = (JSON.parse(localStorage.getItem('favoritosMorelli')) || []).filter(item => item.id !== id);
+                localStorage.setItem('favoritosMorelli', JSON.stringify(lista));
+            } catch (erro) { }
+            card.remove();
+            showToast('Item removido dos favoritos.');
+        }
+
+        function mostrarFavoritosSalvos() {
+            let lista = [];
+            try {
+                lista = JSON.parse(localStorage.getItem('favoritosMorelli')) || [];
+            } catch (erro) { }
+
+            const grade = document.getElementById('favoritesGrid');
+
+            lista.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'product-card';
+                card.dataset.name = item.nome;
+                card.innerHTML = `
+                    <button class="fav-heart" title="Remover dos favoritos">♥</button>
+                    <div class="product-img-box"><img alt=""></div>
+                    <h3 class="product-title"></h3>
+                    <p class="product-desc"></p>
+                    <span class="product-price"></span>
+                    <button class="btn-add-cart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Adicionar ao carrinho
+                    </button>`;
+
+                const img = card.querySelector('img');
+                img.src = item.imagem;
+                img.alt = item.nome;
+                card.querySelector('.product-title').textContent = item.nome;
+                card.querySelector('.product-desc').textContent = item.descricao;
+                card.querySelector('.product-price').textContent = item.preco;
+
+                card.querySelector('.fav-heart').addEventListener('click', () => removerFavoritoSalvo(item.id, card));
+                card.querySelector('.btn-add-cart').addEventListener('click', () => addToCart(item.nome));
+
+                grade.appendChild(card);
+            });
+        }
+
+        mostrarFavoritosSalvos();
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card, .rec-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

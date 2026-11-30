@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carrinho | Morelli</title>
+
+    <link rel="stylesheet" href="carrinho.css">
+</head>
+
+<!-- A classe do body muda entre "etapa-carrinho" e "etapa-final" (feito pelo carrinho.js) -->
+<body class="etapa-carrinho">
+
+    <!-- AVISO DE COMPRA FINALIZADA -->
+<div class="aviso-sucesso" id="aviso-sucesso" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M7.5 12.5l3 3 6-6.5"/>
+    </svg>
+    <span>Compra finalizada com sucesso!</span>
+    <button type="button" class="aviso-fechar" id="aviso-fechar" aria-label="Fechar aviso">×</button>
+</div>
+
+    <!-- CABEÇALHO -->
+    <div class="site-header">
+
+        <div class="navbar">
+
+            <div class="header-main">
+
+                <!-- LOGO -->
+                <a class="brand" href="../landing-page/landing-page.html">
+                    <img src="../img/logo.png" alt="Logo Morelli">
+                </a>
+
+                <!-- PESQUISA -->
+                <div class="search-container">
+                    <input
+                        type="text"
+                        placeholder="O que você está procurando?">
+                </div>
+
+                <!-- ÍCONES -->
+                <div class="header-actions">
+
+                    <div>
+                        <a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+                        <img src="../img/icone-sacola.png" alt="Sacola">
+                        </a>
+                    </div>
+
+                    <a class="header-icon" href="../carrinho/carrinho.html">
+                        <img src="../img/icone-carrinho.png" alt="Carrinho">
+                        <span id="contador-carrinho">0</span>
+                    </a>
+
+                    <a class="header-icon" href="../favoritos/favoritos.html">
+                        <img src="../img/icone-favoritos.png" alt="Favoritos">
+                    </a>
+
+                    <a class="header-icon profile-icon" href="../index.html">
+                        <img src="../img/icone-usuario.png" alt="Perfil">
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+        <div class="main-nav">
+
+            <a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+            <a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+            <a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+            <a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+            <a class="nav-item" href="../contato/contato.html">CONTATO</a>
+            
+
+        </div>
+
+    </div>
+
+
+    <!-- FAIXA DE PROMOÇÃO -->
+    <div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<!-- BANNER PRINCIPAL -->
+    <div class="banner">
+
+        <div class="banner-content">
+
+            <div class="banner-text">
+
+                <h1>
+                    OFERTAS
+                    <br>
+                    IMPERDÍVEIS
+                </h1>
+
+                <p>
+                    Equipamentos de natação, surf e esportes aquáticos
+                    feitos para quem vive o mar e a aventura. Descubra
+                    produtos de qualidade para aproveitar cada momento
+                    na água.
+                </p>
+
+            </div>
+
+            <div class="banner-image">
+                <img
+                    src="../img/2-pessoas.png"
+                    alt="Nadador e nadadora usando equipamentos de natação">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="checkout">
+
+        <!-- TÍTULO (muda de "Carrinho" para "FINALIZE SUA COMPRA") -->
+        <h2 class="page-title" id="titulo" data-text="Carrinho">Carrinho</h2>
+        <div class="title-line"></div>
+
+
+        <div class="checkout-layout">
+
+            <!-- COLUNA ESQUERDA -->
+            <section class="col-lista">
+
+                <!-- SELECIONAR TODOS (só na etapa do carrinho) -->
+                <div class="selecionar-todos">
+                    <span>SELECIONAR TODOS OS PRODUTOS</span>
+                    <input type="checkbox" class="check-input" id="selecionar-todos" aria-label="Selecionar todos os produtos">
+                </div>
+
+                <!-- PRODUTOS AGRUPADOS POR COLEÇÃO (gerado pelo JS) -->
+                <div id="lista-colecoes"></div>
+
+
+                <!-- FORMAS DE PAGAMENTO (só na etapa final) -->
+                <div class="box box-pagamento">
+
+                    <h3 class="box-titulo">Formas de pagamento</h3>
+
+                    <div class="pag-opcoes">
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="Pix" class="radio-input" checked>
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z M12 7 7 12l5 5 5-5Z"/></svg>
+                            </span>
+                            <span class="rotulo">Pix</span>
+                        </label>
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="NuBank" class="radio-input">
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-weight="800" font-family="Arial, sans-serif">nu</text></svg>
+                            </span>
+                            <span class="rotulo">NuBank</span>
+                        </label>
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="Cartão" class="radio-input">
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v10a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17V7a2.5 2.5 0 0 1 2.5-2.5ZM2 8.5v2.5h20V8.5Z"/></svg>
+                            </span>
+                            <span class="rotulo">Cartão</span>
+                        </label>
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="Mastercard" class="radio-input">
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5" opacity=".7"/></svg>
+                            </span>
+                            <span class="rotulo">Mastercard</span>
+                        </label>
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="Boleto" class="radio-input">
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h1.6v16H2Zm3.2 0h.8v16h-.8Zm2.4 0h2.4v16H7.6Zm4 0h.8v16h-.8Zm2.4 0h1.6v16H14Zm3.2 0h.8v16h-.8Zm2.4 0H22v16h-2.4Z"/></svg>
+                            </span>
+                            <span class="rotulo">Boleto</span>
+                        </label>
+
+                        <label class="pag-opcao">
+                            <input type="radio" name="pagamento" value="Visa Card" class="radio-input">
+                            <span class="icone">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" font-style="italic" font-family="Arial, sans-serif">VISA</text></svg>
+                            </span>
+                            <span class="rotulo">Visa Card</span>
+                        </label>
+
+                    </div>
+
+                    <button type="button" class="link-sublinhado">Outras formas</button>
+
+                </div>
+
+
+                <!-- MEIOS DE ENTREGA (só na etapa final) -->
+                <div class="box box-entrega">
+
+                    <h3 class="box-titulo">Meios de entrega</h3>
+
+                    <div class="entrega-conteudo">
+
+                        <!-- ENTREGA DOMICILIAR -->
+                        <label class="entrega-opcao">
+                            <input type="radio" name="entrega" value="Domiciliar" class="radio-input radio-pequeno" checked>
+                            <span class="entrega-rotulo">ENTREGA DOMICILIAR</span>
+                        </label>
+
+                        <div class="entrega-endereco">
+                            <svg class="icone-casa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 1.5 11.5h3V21h5.5v-6h4v6h5.5v-9.5h3Z"/></svg>
+                            <span id="endereco-texto"></span>
+                        </div>
+
+                        <button type="button" class="adicionar-endereco" id="btn-endereco">
+                            <span>+</span> Adicionar novo endereço
+                        </button>
+
+
+                        <!-- RETIRADA -->
+                        <label class="entrega-opcao entrega-retirada">
+                            <input type="radio" name="entrega" value="Retirada" class="radio-input radio-pequeno">
+                            <span class="entrega-rotulo">RETIRADA</span>
+                        </label>
+
+                        <p class="filiais">FILIAIS</p>
+
+                        <div class="filial">
+                            <svg class="icone-loja" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18l1 5.5c0 1.7-1.3 3-3 3-1.2 0-2.2-.6-2.7-1.5a3.2 3.2 0 0 1-5.6 0A3.2 3.2 0 0 1 9 11.5c-1.7 0-3-1.3-3-3Zm1.5 10v8h15v-8Z"/></svg>
+                            <p>
+                                FSW Centro Automotivo - Av. do Trabalhador, 2040 -
+                                Centro Empresarial Castello Branco, Boituva - SP, 18552-100
+                            </p>
+                        </div>
+
+                        <button type="button" class="adicionar-endereco outras-proximas">
+                            <span>+</span> Outras próximas
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COLUNA DIREITA: RESUMO -->
+            <aside class="col-resumo">
+
+                <div class="resumo">
+
+                    <h3 class="resumo-titulo">RESUMO</h3>
+
+                    <div class="resumo-linha-div"></div>
+
+                    <p class="resumo-sub">PRODUTO</p>
+
+                    <div class="resumo-linha-fina"></div>
+
+                    <!-- itens selecionados (gerado pelo JS) -->
+                    <div id="resumo-itens"></div>
+
+                    <div class="resumo-linha-fina resumo-linha-meio"></div>
+
+                    <div class="resumo-frete">
+                        <span class="resumo-rotulo">FRETE</span>
+                        <span class="frete-valores">
+                            <s>R$5,90</s>
+                            <strong>Grátis</strong>
+                        </span>
+                    </div>
+
+                    <div class="resumo-cupom">
+                        <span class="resumo-rotulo">CUPOM:</span>
+                        <span class="cupom-codigo">1SEMANA</span>
+                    </div>
+
+                    <div class="resumo-linha-fina resumo-linha-total"></div>
+
+                    <div class="resumo-total">
+                        <span>TOTAL:</span>
+                        <strong id="resumo-total">R$ 0,00</strong>
+                    </div>
+
+                    <!-- só na etapa final -->
+                    <div class="resumo-extra">
+
+                        <div class="resumo-extra-linha">
+                            <span class="resumo-extra-rotulo">FORMA DE<br>PAGAMENTO</span>
+                            <span class="resumo-extra-valor" id="resumo-pagamento"></span>
+                        </div>
+
+                        <div class="resumo-extra-linha">
+                            <span class="resumo-extra-rotulo">ENTREGA</span>
+                            <span class="resumo-extra-valor" id="resumo-entrega"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="btn-principal" id="btn-principal">CONTINUAR</button>
+
+                
+
+            <a class="btn-pedidos" id="btn-pedidos" href="../meus-pedidos/meus-pedidos.html">VER MEUS PEDIDOS</a>
+
+            </aside>
+
+        </div>
+
+
+        <!-- TALVEZ VOCÊ GOSTE (só na etapa do carrinho) -->
+        <section class="talvez">
+
+            <div class="talvez-conteudo">
+
+                <h2>TALVEZ VOCÊ GOSTE</h2>
+
+                <div class="talvez-lista" id="sugestoes-lista"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <div class="site-footer">
+
+        <div class="footer-content">
+
+            <!-- LINKS -->
+            <div class="footer-links">
+
+                <div>
+                    <a href="../maios/maios.html">MAIÔS</a>
+                    <a href="../toucas/toucas.html">TOUCAS</a>
+                </div>
+
+                <div>
+                    <a href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+                    <a href="../oculos/oculos.html">ÓCULOS</a>
+                </div>
+
+            </div>
+
+
+            <!-- REDES SOCIAIS -->
+            <div class="footer-social">
+
+                <h3>NOS ACOMPANHE</h3>
+
+                <div class="social-icons">
+                    <span>◎</span>
+                    <span>f</span>
+                </div>
+
+                <button class="partnership-button">
+                    Parcerias →
+                </button>
+
+            </div>
+
+
+            <!-- LOGO -->
+            <div class="footer-brand">
+
+                <img src="../img/logo.png" alt="Logo Morelli">
+
+                <p>Inspira & Conecta</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            Todos os Direitos reservados à Morelli ©
+        </div>
+
+    </div>
+
+
+    <script src="carrinho.js"></script>
+
+</body>
+
+</html>

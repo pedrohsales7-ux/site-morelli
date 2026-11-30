@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morelli - Acesso</title>
+    <link rel="stylesheet" href="login/login.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- LADO ESQUERDO: ONDAS -->
+        <div class="lado-esquerdo">
+
+    <svg class="ondas-svg" viewBox="0 0 800 900"
+         preserveAspectRatio="none"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <linearGradient id="ondaEscura" x1="0%" y1="0%" x2="20%" y2="100%">
+                <stop offset="0%" stop-color="#033a58"/>
+                <stop offset="100%" stop-color="#07577c"/>
+            </linearGradient>
+
+            <linearGradient id="ondaMedia" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#097394"/>
+                <stop offset="100%" stop-color="#0d89ad"/>
+            </linearGradient>
+
+            <linearGradient id="ondaCiano" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#14a5c7"/>
+                <stop offset="100%" stop-color="#22bddf"/>
+            </linearGradient>
+
+            <linearGradient id="ondaNevoa" x1="0%" y1="15%" x2="100%" y2="45%">
+                <stop offset="0%" stop-color="#7ce0f5" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#bceefa" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#e3dcd2" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+
+        <!-- NÉVOA -->
+        <path fill="url(#ondaNevoa)"
+              d="M 0,0 L 680,0 C 745,300 765,600 715,900 L 0,900 Z">
+
+            <animate attributeName="d"
+                dur="2s"
+                repeatCount="indefinite"
+                values="
+                M 0,0 L 680,0 C 745,300 765,600 715,900 L 0,900 Z;
+                M 0,0 L 650,0 C 760,300 700,600 750,900 L 0,900 Z;
+                M 0,0 L 680,0 C 745,300 765,600 715,900 L 0,900 Z"/>
+        </path>
+
+        <!-- ONDA CIANO -->
+        <path fill="url(#ondaCiano)"
+              d="M 0,0 L 585,0 C 660,300 680,600 620,900 L 0,900 Z">
+
+            <animate attributeName="d"
+                dur="1.5s"
+                repeatCount="indefinite"
+                values="
+                M 0,0 L 585,0 C 660,300 680,600 620,900 L 0,900 Z;
+                M 0,0 L 610,0 C 690,300 610,600 650,900 L 0,900 Z;
+                M 0,0 L 585,0 C 660,300 680,600 620,900 L 0,900 Z"/>
+        </path>
+
+        <!-- ONDA AZUL MÉDIA -->
+        <path fill="url(#ondaMedia)"
+              d="M 0,0 L 520,0 C 595,300 615,600 555,900 L 0,900 Z">
+
+            <animate attributeName="d"
+                dur="2s"
+                repeatCount="indefinite"
+                values="
+                M 0,0 L 520,0 C 595,300 615,600 555,900 L 0,900 Z;
+                M 0,0 L 550,0 C 620,300 550,600 585,900 L 0,900 Z;
+                M 0,0 L 520,0 C 595,300 615,600 555,900 L 0,900 Z"/>
+        </path>
+
+        <!-- ONDA AZUL ESCURA -->
+        <path fill="url(#ondaEscura)"
+              d="M 0,0 L 465,0 C 540,300 560,600 500,900 L 0,900 Z">
+
+            <animate attributeName="d"
+                dur="3.5s"
+                repeatCount="indefinite"
+                values="
+                M 0,0 L 465,0 C 540,300 560,600 500,900 L 0,900 Z;
+                M 0,0 L 490,0 C 570,300 510,600 530,900 L 0,900 Z;
+                M 0,0 L 465,0 C 540,300 560,600 500,900 L 0,900 Z"/>
+        </path>
+
+    </svg>
+
+        </div>
+
+
+        <!-- LADO DIREITO: FORMULÁRIOS -->
+        <div class="lado-direito">
+
+            <!-- CADASTRO -->
+            <div id="tela-cadastro" class="form-wrapper ativo">
+
+                <div class="cabecalho-central">
+                    <img src="../img/logo.png" alt="Morelli" class="logo">
+
+                    <h1 class="titulo-principal">CRIAR UMA CONTA</h1>
+
+                    <p class="subtitulo">
+                        Escolha os equipamentos de natação que te acompanham em cada treino e competição.
+                        Com a Morelli, você tem tudo para nadar no seu melhor.
+                    </p>
+                </div>
+
+                <form id="form-cadastro" class="formulario">
+
+                    <div class="campo-grupo">
+                        <label for="cad-email">Seu Email</label>
+                        <input type="email" id="cad-email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="cad-senha">Sua Senha</label>
+                        <input type="password" id="cad-senha" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <a href="./landing-page/landing-page.html" class="btn-entrar">Entrar</a>
+
+                </form>
+
+                <div class="rodape-troca">
+                    <span>Já tem uma conta?
+                        <a href="./landing-page/landing-page.html" id="ir-para-login">Entrar</a>
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN -->
+            <div id="tela-login" class="form-wrapper">
+
+                <div class="cabecalho-login">
+
+                    <div class="logo-direita">
+                        <img src="../img/logo.png" alt="Morelli" class="logo">
+                    </div>
+
+                    <h1 class="titulo-principal alinhado-esquerda">
+                        SEJA BEM-VINDO<br>DE VOLTA!
+                    </h1>
+
+                    <p class="subtitulo alinhado-esquerda">
+                        Seu universo aquático te espera. Encontre os melhores itens para natação,
+                        surf e aventuras na água em um só lugar.
+                    </p>
+
+                </div>
+
+                <form id="form-login" class="formulario">
+
+                    <div class="campo-grupo">
+                        <label for="log-email">Seu Email</label>
+                        <input type="email" id="log-email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="log-senha">Sua Senha</label>
+                        <input type="password" id="log-senha" placeholder="Digite sua senha" required>
+
+                        <div class="esqueceu-container">
+                            <a href="#" class="link-esqueceu">Esqueceu a senha?</a>
+                        </div>
+                    </div>
+
+                    <a href="./landing-page/landing-page.html" class="btn-entrar">Entrar</a>
+
+                </form>
+
+                <div class="rodape-troca">
+                    <span>Ainda não criou uma conta?
+                        <a href="#" id="ir-para-cadastro">Clique aqui.</a>
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- REDEFINIR SENHA -->
+            <div id="tela-redefinir" class="form-wrapper">
+
+                <div class="cabecalho-login">
+
+                    <div class="logo-direita">
+                        <img src="../img/logo.png" alt="Morelli" class="logo">
+                    </div>
+
+                    <h1 class="titulo-principal alinhado-esquerda">
+                        REDEFINIR<br>SENHA
+                    </h1>
+
+                    <p class="subtitulo alinhado-esquerda">
+                        Informe seu email para iniciar o processo de recuperação da sua senha.
+                    </p>
+
+                </div>
+
+                <form id="form-redefinir" class="formulario">
+
+                    <div class="campo-grupo">
+                        <label for="red-email">Seu Email</label>
+                        <input type="email" id="red-email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <button type="submit" class="btn-entrar">Redefinir</button>
+
+                </form>
+
+                <div class="rodape-troca">
+                    <span>Lembrou sua senha?
+                        <a href="#" id="voltar-para-login">Entrar</a>
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- TELA DE ENVIO DO CÓDIGO -->
+            <div id="tela-codigo" class="form-wrapper">
+
+                <div class="cabecalho-login">
+
+                    <div class="logo-direita">
+                        <img src="../img/logo.png" alt="Morelli" class="logo">
+                    </div>
+
+                    <h1 class="titulo-principal alinhado-esquerda">
+                        DIGITE O CÓDIGO<br>ENVIADO
+                    </h1>
+
+                    <p class="subtitulo alinhado-esquerda">
+                        Enviamos um código de verificação para o seu email.
+                    </p>
+
+                </div>
+
+                <form id="form-codigo" class="formulario">
+
+                    <button type="submit" class="btn-entrar">Inserir</button>
+
+                </form>
+
+            </div>
+
+
+            <!-- INSERIR CÓDIGO -->
+            <div id="tela-inserir-codigo" class="form-wrapper">
+
+                <div class="cabecalho-login">
+
+                    <div class="logo-direita">
+                        <img src="../img/logo.png" alt="Morelli" class="logo">
+                    </div>
+
+                    <h1 class="titulo-principal alinhado-esquerda">
+                        INSIRA O<br>CÓDIGO
+                    </h1>
+
+                    <p class="subtitulo alinhado-esquerda">
+                        Digite os quatro números do código recebido.
+                    </p>
+
+                </div>
+
+                <form id="form-inserir-codigo" class="formulario">
+
+                    <div class="codigo-inputs">
+                        <input type="text" maxlength="1" class="digito-codigo" inputmode="numeric" aria-label="Primeiro dígito" required>
+                        <input type="text" maxlength="1" class="digito-codigo" inputmode="numeric" aria-label="Segundo dígito" required>
+                        <input type="text" maxlength="1" class="digito-codigo" inputmode="numeric" aria-label="Terceiro dígito" required>
+                        <input type="text" maxlength="1" class="digito-codigo" inputmode="numeric" aria-label="Quarto dígito" required>
+                    </div>
+
+                    <button type="submit" class="btn-entrar">Confirmar</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./login/login.js"></script>
+</body>
+</html>

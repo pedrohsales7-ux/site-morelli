@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contato | Morelli</title>
+
+    <link rel="stylesheet" href="contato.css">
+    <script src="contato.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+<div class="site-header">
+<div class="navbar">
+<div class="header-main">
+<!-- LOGO -->
+<div class="brand">
+<a href="../landing-page/landing-page.html"><img alt="Morelli" src="../img/logo.png"/></a>
+</div>
+<!-- PESQUISA -->
+<div class="search-container">
+<input placeholder="O que você está procurando?" type="text"/>
+</div>
+<!-- ÍCONES -->
+<div class="header-actions">
+<div>
+<a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+<img alt="Sacola" src="../img/icone-sacola.png"/>
+</a>
+</div>
+<div>
+<a class="header-icon" href="../carrinho/carrinho.html">
+<img alt="Carrinho" src="../img/icone-carrinho.png"/>
+<span id="contador-carrinho">0</span>
+</a>
+</div>
+<a class="header-icon" href="../favoritos/favoritos.html" aria-label="Favoritos">
+<img alt="Favoritos" src="../img/icone-favoritos.png"/>
+</a>
+<a class="header-icon profile-icon" href="../index.html" aria-label="Minha conta">
+<img alt="Perfil" src="../img/icone-usuario.png"/>
+</a>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<div class="main-nav">
+<a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+<a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+<a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+<a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+<a class="nav-item" href="../contato/contato.html">CONTATO</a>
+</div>
+</div>
+<!-- FAIXA DE PROMOÇÃO -->
+<div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<!-- CONTEÚDO PRINCIPAL -->
+    <div class="conteudo">
+
+        <!-- TÍTULO -->
+        <div class="titulo-contato">
+
+            <div class="titulo-texto">
+                <h1>ENTRE EM</h1>
+                <h2>CONTATO</h2>
+            </div>
+
+        </div>
+
+
+        <!-- CONTATOS -->
+        <div class="contatos">
+
+
+            <!-- E-MAIL -->
+            <div class="cartao-contato">
+
+                <div class="icone-contato">
+                    <img src="../img/icone-email.png" alt="E-mail">
+                </div>
+
+                <div class="divisoria"></div>
+
+                <div class="informacoes-contato">
+
+                    <div class="nome-contato">
+                        <h3>E-MAIL</h3>
+                    </div>
+
+                    <div class="dado-contato">
+                        <a href="mailto:contato@morelli.com.br">
+                            contato@morelli.com.br
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WHATSAPP -->
+            <div class="cartao-contato">
+
+                <div class="icone-contato">
+                    <img src="../img/icone-whatsapp.png" alt="WhatsApp">
+                </div>
+
+                <div class="divisoria"></div>
+
+                <div class="informacoes-contato">
+
+                    <div class="nome-contato">
+                        <h3>WHATSAPP</h3>
+                    </div>
+
+                    <div class="dado-contato">
+                        <a href="https://wa.me/5515998765432" target="_blank">
+                            (15) 99876-5432
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INSTAGRAM -->
+            <div class="cartao-contato">
+
+                <div class="icone-contato">
+                    <img src="../img/icone-instagram.png" alt="Instagram">
+                </div>
+
+                <div class="divisoria"></div>
+
+                <div class="informacoes-contato">
+
+                    <div class="nome-contato">
+                        <h3>INSTAGRAM</h3>
+                    </div>
+
+                    <div class="dado-contato">
+                        <a href="https://www.instagram.com/morelli.natacao/" target="_blank">
+                            @morelli.natacao
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORMULÁRIO -->
+        <div class="area-formulario">
+
+            <div class="formulario-container">
+
+                <div class="titulo-formulario">
+                    <h2>ENVIE SUA MENSAGEM</h2>
+                </div>
+
+                <form id="formContato">
+
+                    <div class="campo-formulario">
+
+                        <label for="nome">Nome</label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Seu nome"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Seu e-mail"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="mensagem">Mensagem</label>
+
+                        <textarea
+                            id="mensagem"
+                            placeholder="Digite sua mensagem..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="botao-enviar">
+
+                        <button type="submit">
+                            ENVIAR MENSAGEM →
+                        </button>
+
+                    </div>
+
+                    <div id="feedback"></div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        <!-- REDES SOCIAIS -->
+        <div class="redes-sociais">
+
+            <div class="titulo-redes">
+                <h2>NOS ACOMPANHE</h2>
+            </div>
+
+            <div class="icone-rede">
+                <img src="../img/icone-instagram.png" alt="Instagram">
+            </div>
+
+        </div>
+
+
+        <!-- INFORMAÇÕES DO FOOTER -->
+        <div class="footer-conteudo">
+
+            <div class="footer-links">
+
+                <div class="coluna-links">
+                    <p>MAIÔS</p>
+                    <p>TOUCAS</p>
+                </div>
+
+                <div class="coluna-links">
+                    <p>ÓCULOS</p>
+                    <p>EQUIPAMENTOS</p>
+                </div>
+
+            </div>
+
+
+            <div class="footer-parcerias">
+                <p>Parcerias →</p>
+            </div>
+
+
+            <div class="footer-logo">
+
+                <div class="logo-footer">
+                    <img src="../img/logo.png" alt="Morelli">
+                </div>
+
+                <div class="slogan">
+                    <p>Inspira &amp; Conecta</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+        <div class="copyright">
+            <p>Todos os Direitos reservados a Morelli ©</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

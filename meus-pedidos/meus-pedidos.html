@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meus pedidos | Morelli</title>
+
+    <link rel="stylesheet" href="../carrinho/carrinho.css">
+    <link rel="stylesheet" href="meus-pedidos.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <div class="site-header">
+
+        <div class="navbar">
+
+            <div class="header-main">
+
+                <a class="brand" href="../landing-page/landing-page.html">
+                    <img src="../img/logo.png" alt="Logo Morelli">
+                </a>
+
+                <div class="search-container">
+                    <input type="text" placeholder="O que você está procurando?">
+                </div>
+
+                <div class="header-actions">
+
+                    <a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+                        <img src="../img/icone-sacola.png" alt="Sacola">
+                    </a>
+
+                    <a class="header-icon" href="../carrinho/carrinho.html">
+                        <img src="../img/icone-carrinho.png" alt="Carrinho">
+                        <span id="contador-carrinho">0</span>
+                    </a>
+
+                    <a class="header-icon" href="../favoritos/favoritos.html">
+                        <img src="../img/icone-favoritos.png" alt="Favoritos">
+                    </a>
+
+                    <a class="header-icon profile-icon" href="../index.html">
+                        <img src="../img/icone-usuario.png" alt="Perfil">
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="main-nav">
+            <a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+            <a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+            <a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+            <a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+            <a class="nav-item" href="../contato/contato.html">CONTATO</a>
+        </div>
+
+    </div>
+
+
+    <!-- FAIXA DE PROMOÇÃO -->
+    <div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<!-- BANNER PRINCIPAL -->
+    <div class="banner">
+
+        <div class="banner-content">
+
+            <div class="banner-text">
+
+                <h1>OFERTAS<br>IMPERDÍVEIS</h1>
+
+                <p>
+                    Equipamentos de natação, surf e esportes aquáticos
+                    feitos para quem vive o mar e a aventura. Descubra
+                    produtos de qualidade para aproveitar cada momento
+                    na água.
+                </p>
+
+            </div>
+
+            <div class="banner-image">
+                <img src="../img/2-pessoas.png" alt="Nadador e nadadora usando equipamentos de natação">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="checkout">
+
+        <h2 class="page-title titulo-pedidos" data-text="Meus Pedidos">
+            Meus Pedidos
+        </h2>
+
+
+        <!-- PEDIDOS EM ANDAMENTO -->
+        <div class="pedidos-secao">
+
+            <h2 class="titulo-secao-pedidos">
+                Pedidos em andamento
+            </h2>
+
+            <div class="pedidos-lista" id="pedido-area"></div>
+
+        </div>
+
+
+        <!-- PEDIDOS ENTREGUES -->
+        <div class="pedidos-secao pedidos-entregues">
+
+            <h2 class="titulo-secao-pedidos">
+                Pedidos entregues
+            </h2>
+
+            <div class="pedidos-lista" id="entregues-area"></div>
+
+        </div>
+
+
+        <!-- TALVEZ VOCÊ GOSTE -->
+        <section class="talvez">
+
+            <div class="talvez-conteudo">
+
+                <h2>TALVEZ VOCÊ GOSTE</h2>
+
+                <div class="talvez-lista" id="sugestoes-lista"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <div class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-links">
+
+                <div>
+                    <a href="../maios/maios.html">MAIÔS</a>
+                    <a href="../toucas/toucas.html">TOUCAS</a>
+                </div>
+
+                <div>
+                    <a href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+                    <a href="../oculos/oculos.html">ÓCULOS</a>
+                </div>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>NOS ACOMPANHE</h3>
+
+                <div class="social-icons">
+                    <span>◎</span>
+                    <span>f</span>
+                </div>
+
+                <button class="partnership-button">
+                    Parcerias →
+                </button>
+
+            </div>
+
+
+            <div class="footer-brand">
+
+                <img src="../img/logo.png" alt="Logo Morelli">
+
+                <p>Inspira & Conecta</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            Todos os Direitos reservados à Morelli ©
+        </div>
+
+    </div>
+
+
+    <script src="meus-pedidos.js"></script>
+
+</body>
+
+</html>

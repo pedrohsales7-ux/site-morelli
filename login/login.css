@@ -1,0 +1,440 @@
+/* =========================================
+   FONTES
+========================================= */
+
+@font-face {
+    font-family: 'Milky';
+    src: url('../fontes/milky.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'TransformaMix';
+    src: url('../fontes/TransformaMix_Trial-Medium-BF660ca8e10d190.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Transforma';
+    src: url('../fontes/TransformaSans-Medium.ttf') format('truetype');
+}
+
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'TransformaMix', 'Segoe UI', sans-serif;
+    background-color: #e3dcd2;
+    color: #1f2933;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ONDAS DO LADO ESQUERDO
+========================================= */
+
+.lado-esquerdo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 68%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ondas-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+/* =========================================
+   LADO DIREITO
+========================================= */
+
+.lado-direito {
+    position: relative;
+    z-index: 2;
+    margin-left: 46%;
+    width: 54%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Mantém todo o formulário centralizado na área bege */
+    padding: 35px 55px;
+    box-sizing: border-box;
+}
+
+.form-wrapper {
+    display: none;
+    flex-direction: column;
+    width: 440px;       /* Trava a mesma largura em todas as telas para a logo não "pular" */
+    max-width: 100%;    /* Garante que continue responsivo em telas menores */
+    animation: aparecer 0.35s ease;
+}
+
+.logo-direita {
+    display: flex;
+    justify-content: center; /* Centraliza a logo acima do formulário */
+    margin-bottom: 15px;
+}
+
+.form-wrapper.ativo {
+    display: flex;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   CABEÇALHOS E LOGO
+========================================= */
+
+.cabecalho-central {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.cabecalho-login {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 28px;
+}
+
+.logo-direita {
+    display: flex;
+    justify-content:center; /* Alinha a logo à esquerda junto com o título e os inputs */
+    margin-bottom: 15px;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+    margin: 0 auto 15px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.08));
+}
+
+.logo-direita .logo {
+    margin: 0;
+}
+
+.titulo-principal {
+    font-family: 'Milky', Georgia, serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    background: linear-gradient(180deg, #008599 0%, #3badc2 100%);
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+    line-height: 1.08;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.alinhado-esquerda {
+    text-align: left;
+}
+
+.subtitulo {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #3a434a;
+    max-width: 410px;
+    margin: 0 auto;
+}
+
+.subtitulo.alinhado-esquerda {
+    margin: 0;
+}
+
+
+/* =========================================
+   FORMULÁRIOS E CAMPOS
+========================================= */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo-grupo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1c252c;
+    margin-bottom: 6px;
+}
+
+.campo-grupo input {
+    width: 100%;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(155, 165, 172, 0.45);
+    border-radius: 5px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1c252c;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.campo-grupo input:focus {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: #21a6c7;
+    box-shadow: 0 0 0 2px rgba(33, 166, 199, 0.12);
+}
+
+.campo-grupo input::placeholder {
+    color: #899197;
+}
+
+
+/* =========================================
+   ESQUECEU A SENHA
+========================================= */
+
+.esqueceu-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 7px;
+}
+
+.link-esqueceu {
+    font-size: 0.72rem;
+    color: #2b353d;
+    text-decoration: none;
+}
+
+.link-esqueceu:hover {
+    color: #008599;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.btn-entrar {
+    display: flex;             /* Adicionado: ativa o alinhamento flex */
+    align-items: center;       /* Adicionado: centraliza o texto verticalmente */
+    justify-content: center;   /* Adicionado: centraliza o texto horizontalmente */
+    text-decoration: none;     /* Adicionado: remove o sublinhado padrão de link */
+    
+    align-self: center;
+    width: 225px;
+    min-height: 42px;
+    margin-top: 15px;
+    border-radius: 999px;
+    border: 2px solid #008599;
+    background-color: transparent;
+    color: #1c252c;
+    font-family: 'Transforma', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.btn-entrar:hover {
+    background: linear-gradient(90deg, #16c4eb 0%, #3aa3ba 100%);
+    border-color: #1694b0;
+    color: #ffffff;
+}
+
+.btn-entrar:active,
+.btn-entrar.pressionado {
+    transform: scale(0.98);
+    background: linear-gradient(90deg, #16c4eb 0%, #3aa3ba 100%);
+    border-color: #1694b0;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   TROCA ENTRE LOGIN E CADASTRO
+========================================= */
+
+.rodape-troca {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #2b353d;
+}
+
+.rodape-troca a {
+    color: #1a8ca8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.rodape-troca a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   CÓDIGO DE VERIFICAÇÃO
+========================================= */
+
+.codigo-inputs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 18px;
+    margin: 20px 0 25px;
+}
+
+.digito-codigo {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.25);
+    border: 1px solid #1c252c;
+    border-radius: 5px;
+    text-align: center;
+    font-family: 'TransformaMix', sans-serif;
+    font-size: 1.5rem;
+    color: #1c252c;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.digito-codigo:focus {
+    border-color: #21a6c7;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .container {
+        min-height: 100vh;
+    }
+
+    .lado-esquerdo {
+        width: 55%;
+    }
+
+    .lado-direito {
+        margin-left: 30%;
+        width: 70%;
+        padding: 30px;
+    }
+
+    .titulo-principal {
+        font-size: 2.2rem;
+    }
+
+    .logo {
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 25px 18px;
+    }
+
+    .lado-esquerdo {
+        width: 100%;
+        height: 100%;
+        opacity: 0.18;
+    }
+
+    .lado-direito {
+        width: 100%;
+        min-height: auto;
+        margin-left: 0;
+        padding: 20px 10px;
+    }
+
+    .form-wrapper {
+        max-width: 420px;
+        padding: 25px 20px;
+        border-radius: 14px;
+        background: rgba(227, 220, 210, 0.88);
+        backdrop-filter: blur(5px);
+    }
+
+    .titulo-principal {
+        font-size: 2rem;
+    }
+
+    .logo {
+        max-width: 170px;
+    }
+
+    .codigo-inputs {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .digito-codigo {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

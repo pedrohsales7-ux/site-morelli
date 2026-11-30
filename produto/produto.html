@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morelli | Produto</title>
+  <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+
+  <!-- ===== ÍCONES (sprite SVG) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h2V4.500h-2.500C10.800 4.500 9.500 6 9.500 8.500V10.500H7V14h2.500v6.500H13V14h2.500l.5-3.500H13V8.800c0-.5.300-.8 1-.8Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.800" cy="7.200" r=".6"/></symbol>
+  </svg>
+
+  <!-- CABEÇALHO -->
+<div class="site-header">
+<div class="navbar">
+<div class="header-main">
+<!-- LOGO -->
+<div class="brand">
+<a href="../landing-page/landing-page.html"><img alt="Morelli" src="../img/logo.png"/></a>
+</div>
+<!-- PESQUISA -->
+<div class="search-container">
+<input placeholder="O que você está procurando?" type="text"/>
+</div>
+<!-- ÍCONES -->
+<div class="header-actions">
+<div>
+<a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+<img alt="Sacola" src="../img/icone-sacola.png"/>
+</a>
+</div>
+<div>
+<a class="header-icon" href="../carrinho/carrinho.html">
+<img alt="Carrinho" src="../img/icone-carrinho.png"/>
+<span id="contador-carrinho">0</span>
+</a>
+</div>
+<a class="header-icon" href="../favoritos/favoritos.html" aria-label="Favoritos">
+<img alt="Favoritos" src="../img/icone-favoritos.png"/>
+</a>
+<a class="header-icon profile-icon" href="../index.html" aria-label="Minha conta">
+<img alt="Perfil" src="../img/icone-usuario.png"/>
+</a>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<div class="main-nav">
+<a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+<a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+<a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+<a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+<a class="nav-item" href="../contato/contato.html">CONTATO</a>
+</div>
+</div>
+<!-- FAIXA DE PROMOÇÃO -->
+<div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<main class="produto-container">
+
+    <!-- COLUNA DA ESQUERDA -->
+    <div class="coluna-esquerda">
+      <div class="maio">
+        <img src="../img/maio-azul.png" alt="Imagem do produto" id="imagemProduto">
+      </div>
+
+      <div class="compra-e-valor">
+        <div class="preco" id="precoProduto">R$ 89,90</div>
+
+        <div class="botoes-inferiores">
+          <!-- Os data-* abaixo são o que vai para o carrinho -->
+          <button type="button" class="btn-comprar" id="btnComprar"
+                  data-id=""
+                  data-nome=""
+                  data-preco=""
+                  data-img="">Levar ao carrinho</button>
+
+          <a href="../carrinho/carrinho.html" aria-label="Ver carrinho" class="icone-carrinho-comprar">
+            <svg viewBox="0 0 24 24"><path d="M2 3h3l2.5 12h11L21 6H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="infos-detalhes">
+
+      <div class="infos-maio">
+        <h1 id="nomeProduto">Produto Morelli</h1>
+
+        <div class="categorias">
+          <a href="../maios/maios.html" id="categoriaLink">Produtos</a> | <span id="categoriaProduto">Morelli</span>
+        </div>
+
+        <p class="descricao" id="descricaoProduto">
+          Confira os detalhes deste produto Morelli.
+        </p>
+      </div>
+
+      <div class="infos-tamanhos">
+        <h2>TAMANHOS</h2>
+
+        <span class="subtitel-tam">Masculino</span>
+        <div class="tamanho-opcoes" data-genero="Masculino">
+          <button type="button">P</button><button type="button">M</button><button type="button">G</button><button type="button">GG</button>
+        </div>
+
+        <span class="subtitel-tam">Feminino</span>
+        <div class="tamanho-opcoes" data-genero="Feminino">
+          <button type="button">P</button><button type="button">M</button><button type="button">G</button><button type="button">GG</button>
+        </div>
+
+        <p class="aviso-tamanho" id="avisoTamanho" role="alert"></p>
+      </div>
+
+      <div class="avaliacoes-container">
+        <span class="qtd-avaliacoes">(8+ mil avaliações)</span>
+        <div class="estrelas">
+          <span class="estrela preenchida">★</span>
+          <span class="estrela preenchida">★</span>
+          <span class="estrela preenchida">★</span>
+          <span class="estrela preenchida">★</span>
+          <span class="estrela vazia">★</span>
+        </div>
+      </div>
+
+      <div class="estoque">
+        <h2>ESTOQUE</h2>
+        <p>Quantidade: <strong>1 unidade</strong></p>
+        <p>Você pode comprar até 2 unidades</p>
+      </div>
+
+    </div>
+
+    <!-- FORMAS DE PAGAMENTO -->
+    <section class="formas-pagamento-container">
+      <h2>Formas de pagamento</h2>
+
+      <div class="pagamento-icones">
+
+        <!-- Pix -->
+        <span class="pag-item" title="Pix">
+          <svg viewBox="0 0 24 24" class="icone-pag">
+            <g transform="rotate(45 12 12)">
+              <rect x="3.5" y="3.5" width="8" height="8" rx="1.8"/>
+              <rect x="12.5" y="3.5" width="8" height="8" rx="1.8"/>
+              <rect x="3.5" y="12.5" width="8" height="8" rx="1.8"/>
+              <rect x="12.5" y="12.5" width="8" height="8" rx="1.8"/>
+            </g>
+          </svg>
+        </span>
+
+        <!-- Cartão de crédito -->
+        <span class="pag-item" title="Cartão de crédito e débito">
+          <svg viewBox="0 0 34 24" class="icone-pag">
+            <rect x="1" y="2" width="32" height="20" rx="3"/>
+            <rect x="1" y="7" width="32" height="3.5" class="recorte"/>
+            <rect x="22" y="15" width="7" height="3" rx="1" class="recorte"/>
+          </svg>
+        </span>
+
+        <!-- Boleto -->
+        <span class="pag-item" title="Boleto">
+          <svg viewBox="0 0 30 24" class="icone-pag">
+            <rect x="1"  y="3" width="2" height="18"/>
+            <rect x="5"  y="3" width="1" height="18"/>
+            <rect x="8"  y="3" width="3" height="18"/>
+            <rect x="13" y="3" width="1" height="18"/>
+            <rect x="16" y="3" width="2" height="18"/>
+            <rect x="20" y="3" width="1" height="18"/>
+            <rect x="23" y="3" width="3" height="18"/>
+            <rect x="28" y="3" width="1" height="18"/>
+          </svg>
+        </span>
+
+        <!-- Nubank -->
+        <span class="pag-item" title="Nubank">
+          <svg viewBox="0 0 30 24" class="icone-pag icone-linha">
+            <path d="M3 19V5M3 10c0-3 2-5 5-5s5 2 5 5v9"/>
+            <path d="M17 5v9c0 3 2 5 5 5s5-2 5-5V5"/>
+          </svg>
+        </span>
+
+        <!-- Mastercard -->
+        <span class="pag-item" title="Mastercard">
+          <svg viewBox="0 0 36 26" class="icone-pag">
+            <rect x="0" y="0" width="36" height="26" rx="5"/>
+            <circle cx="14" cy="13" r="7" class="contorno"/>
+            <circle cx="22" cy="13" r="7" class="contorno"/>
+          </svg>
+        </span>
+
+        <!-- Visa, Itaú e Bradesco -->
+        <span class="pag-item badge visa" title="Visa">VISA</span>
+
+        <span class="pag-item badge itau" title="Itaú">Itaú</span>
+
+        <span class="pag-item texto-logo" title="Bradesco">
+          <svg viewBox="0 0 24 24" class="icone-bradesco icone-linha">
+            <path d="M3 15a9 9 0 0 1 18 0"/>
+            <path d="M8 15v4M12 13v6M16 15v4"/>
+          </svg>
+          bradesco
+        </span>
+
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÃO -->
+    <section class="recomendacao">
+
+      <div class="caixaazul">
+
+        <div class="cards">
+
+          <div class="produtocard">
+            <img src="../img/maio-preto-1.png" alt="Maiô alça 5 - all black sun">
+            <h2>Maiô alça 5 - all black sun</h2>
+            <p class="subtitulo">Suave aos treinos</p>
+            <p class="precocard">R$150,50</p>
+
+            <button type="button" class="botaoreco"
+                    data-id="maio-alca-5-all-black-sun"
+                    data-nome="Maiô alça 5 - all black sun"
+                    data-preco="150.50"
+                    data-img="../img/maio-preto-1.png">
+              Adicionar ao carrinho
+              <svg viewBox="0 0 24 24"><path d="M2 3h3l2.5 12h11L21 6H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+            </button>
+          </div>
+
+          <div class="produtocard">
+            <img src="../img/touca-2.png" alt="Touca de tecido Decathlon">
+            <h2>Touca de tecido Decathlon</h2>
+            <p class="subtitulo">Confortável e firme</p>
+            <p class="precocard">R$65,40</p>
+
+            <button type="button" class="botaoreco"
+                    data-id="touca-tecido-decathlon"
+                    data-nome="Touca de tecido Decathlon"
+                    data-preco="65.40"
+                    data-img="../img/touca-2.png">
+              Adicionar ao carrinho
+              <svg viewBox="0 0 24 24"><path d="M2 3h3l2.5 12h11L21 6H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+            </button>
+          </div>
+
+          <div class="produtocard">
+            <img src="../img/maio-preto-2.png" alt="Maiô de natação Morelli">
+            <h2>Maiô de natação Morelli</h2>
+            <p class="subtitulo">Ajuste perfeito e conforto</p>
+            <p class="precocard">R$129,90</p>
+
+            <button type="button" class="botaoreco"
+                    data-id="maio-natacao-morelli"
+                    data-nome="Maiô de natação Morelli"
+                    data-preco="129.90"
+                    data-img="../img/maio-preto-2.png">
+              Adicionar ao carrinho
+              <svg viewBox="0 0 24 24"><path d="M2 3h3l2.5 12h11L21 6H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape" id="rodape">
+    <div class="rodape__conteudo">
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a href="../maios/maios.html">Maiôs</a>
+        <a href="../equipamentos/equipamentos.html">Equipamentos</a>
+        <a href="../toucas/toucas.html">Toucas</a>
+        <a href="../oculos/oculos.html">Óculos</a>
+      </nav>
+
+      <div class="rodape__social">
+        <h2 class="rodape__titulo">Nos acompanhe</h2>
+
+        <div class="rodape__redes">
+          <a href="#" class="icone" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+          <a href="#" class="icone" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        </div>
+
+        <a href="../contato/contato.html" class="botao-escuro">Parcerias &gt;</a>
+      </div>
+
+      <div class="rodape__marca">
+        <img src="../img/logo.png" alt="Morelli">
+        <p>Inspira &amp; Conecta</p>
+      </div>
+    </div>
+
+    <p class="rodape__direitos">Todos os Direitos reservados a Morelli ©</p>
+  </footer>
+
+  <script src="produto.js"></script>
+</body>
+</html>

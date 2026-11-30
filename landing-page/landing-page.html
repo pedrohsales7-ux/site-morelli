@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morelli | Inspira & Conecta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing-page.css">
+</head>
+
+<body>
+
+    <!-- ===== ÍCONES (sprite SVG) ===== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+        <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+        <symbol id="i-sacola" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+        <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
+        <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.500 1.500 7.500 5.500"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-esquerda" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+        <symbol id="i-direita" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h2V4.500h-2.500C10.800 4.500 9.500 6 9.500 8.500V10.500H7V14h2.500v6.500H13V14h2.500l.5-3.500H13V8.800c0-.5.300-.8 1-.8Z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.800" cy="7.200" r=".6"/></symbol>
+    </svg>
+
+    <!-- CABEÇALHO -->
+<div class="site-header">
+<div class="navbar">
+<div class="header-main">
+<!-- LOGO -->
+<div class="brand">
+<a href="#topo"><img alt="Morelli" src="../img/logo.png"/></a>
+</div>
+<!-- PESQUISA -->
+<div class="search-container">
+<input placeholder="O que você está procurando?" type="text"/>
+</div>
+<!-- ÍCONES -->
+<div class="header-actions">
+<div>
+<a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+<img alt="Sacola" src="../img/icone-sacola.png"/>
+</a>
+</div>
+<div>
+<a class="header-icon" href="../carrinho/carrinho.html">
+<img alt="Carrinho" src="../img/icone-carrinho.png"/>
+<span id="contador-carrinho">0</span>
+</a>
+</div>
+<a class="header-icon" href="../favoritos/favoritos.html" aria-label="Favoritos">
+<img alt="Favoritos" src="../img/icone-favoritos.png"/>
+</a>
+<a class="header-icon profile-icon" href="../index.html" aria-label="Minha conta">
+<img alt="Perfil" src="../img/icone-usuario.png"/>
+</a>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<div class="main-nav">
+<a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+<a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+<a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+<a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+<a class="nav-item" href="../contato/contato.html">CONTATO</a>
+</div>
+</div>
+
+    <main id="topo">
+
+        <!-- ===== HERO (parte azul) ===== -->
+        <div class="hero-wrap" id="heroWrap">
+            <section class="hero">
+                <div class="hero__conteudo">
+                    <div class="hero__texto">
+                        <h1 class="hero__titulo">Os melhores<br>produtos<br>so para voce</h1>
+                        <p class="hero__descricao">Equipamentos de natação, surf e esportes aquáticos feitos para quem vive o mar e a aventura. Descubra produtos de qualidade para aproveitar cada momento na água.</p>
+                    </div>
+
+                    <div class="hero__imagem">
+                        <div class="raios raios--a"></div>
+                        <div class="raios raios--b"></div>
+                        <div class="brilho"></div>
+                        <img src="../img/imagen-principal.png" alt="Nadador com touca Morelli" class="hero__nadador">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== FAIXA DE DESCONTO + SETA (embaixo do azul) ===== -->
+        <div class="faixa">
+            <div class="promo" role="note" aria-label="50% de desconto">
+                <div class="promo-track">
+                    <div class="promo-grupo">
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                    </div>
+                    <div class="promo-grupo" aria-hidden="true">
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                        <span class="promo-item">50% DE DESCONTO ✦</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="faixa__seta" id="heroToggle" aria-label="Esconder destaque" aria-expanded="true">
+                <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+        </div>
+
+        <!-- ===== PRODUTOS ===== -->
+        <section class="produtos" id="produtos">
+            <article class="produto produto--1">
+                <div class="produto__fundo"></div>
+                <img src="../img/oculos-4.png" alt="Óculos Shadow Swim" class="produto__imagem">
+                <div class="produto__info">
+                    <span class="produto__numero">01</span>
+                    <h2 class="produto__nome">Shadow Swim</h2>
+                    <p class="produto__texto">Visão nítida e conforto.</p>
+                    <a href="../óculos/óculos.html" class="botao-mini">Veja mais &gt;</a>
+                </div>
+            </article>
+
+            <article class="produto produto--2">
+                <div class="produto__fundo"></div>
+                <img src="../img/oculos-3.png" alt="Óculos Blue Tide" class="produto__imagem">
+                <div class="produto__info">
+                    <span class="produto__numero">02</span>
+                    <h2 class="produto__nome">Blue Tide</h2>
+                    <p class="produto__texto">Visão leve e segura.</p>
+                    <a href="../óculos/óculos.html" class="botao-mini">Veja mais &gt;</a>
+                </div>
+            </article>
+
+            <article class="produto produto--3">
+                <div class="produto__fundo"></div>
+                <img src="../img/oculos-2.png" alt="Óculos Golden Dive" class="produto__imagem">
+                <div class="produto__info">
+                    <span class="produto__numero">03</span>
+                    <h2 class="produto__nome">Golden Dive</h2>
+                    <p class="produto__texto">Estilo competitivo.</p>
+                    <a href="../óculos/óculos.html" class="botao-mini">Veja mais &gt;</a>
+                </div>
+            </article>
+
+            <article class="produto produto--4">
+                <div class="produto__fundo"></div>
+                <img src="../img/oculos-1.png" alt="Óculos Little Ocean" class="produto__imagem">
+                <div class="produto__info">
+                    <span class="produto__numero">04</span>
+                    <h2 class="produto__nome">Little Ocean</h2>
+                    <p class="produto__texto">Visão leve e segura.</p>
+                    <a href="../óculos/óculos.html" class="botao-mini">Veja mais &gt;</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== RECOMENDAÇÕES ===== -->
+        <section class="recomendacoes" id="recomendacoes">
+            <h2 class="recomendacoes__titulo" aria-label="Recomendações">
+                RECOMENDA<span class="acento cedilha">C</span><span class="acento til">O</span>ES
+            </h2>
+
+            <article class="recomendacao">
+                <div class="recomendacao__foto"><img src="../img/maio-azul.png" alt="Maiô New Cross Waves"></div>
+                <div class="recomendacao__info">
+                    <h3 class="recomendacao__nome">Maiô New Cross Waves - MARINHO</h3>
+                    <p class="recomendacao__texto">O Maiô Feminino para Natação New Cross Waves da linha Beach Style, Foi inspirada nas ondas do mar de Saint Tropez, cidade costeira no sudeste da França.<br>As alças são finas e cruzadas nas costas.<br>A peça contém forro interno e o seu tecido possui 10x mais resistência ao cloro do que a Lycra comum.</p>
+                    <a href="../maios/maios.html" class="botao">Veja mais &gt;</a>
+                </div>
+            </article>
+
+            <article class="recomendacao recomendacao--inversa">
+                <div class="recomendacao__foto"><img src="../img/touca-1.png" alt="Touca de silicone"></div>
+                <div class="recomendacao__info">
+                    <h3 class="recomendacao__nome">Touca Adulta de Natação de Silicone</h3>
+                    <p class="recomendacao__texto">Nossa equipe desenvolveu esta touca para os nadadores que procuram estabilidade durante a prática. Esta touca de natação de silicone facilita o suporte e o deslizamento com maior proteção contra os salpicos de água. Tamanho único: 56 a 60 cm.</p>
+                    <a href="../toucas/toucas.html" class="botao">Veja mais &gt;</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== CLIENTES ===== -->
+        <section class="clientes" id="clientes">
+            <h2 class="clientes__titulo">O que nossos<br>clientes dizem</h2>
+
+            <div class="carrossel">
+                <button class="carrossel__seta" id="setaEsq" aria-label="Anterior"><svg><use href="#i-esquerda"/></svg></button>
+
+                <div class="carrossel__trilho" id="carrosselTrilho">
+                    <article class="depoimento">
+                        <img src="../img/modelo-1.png" alt="Cliente 1" class="depoimento__foto">
+                        <p class="depoimento__texto">"Comprei recentemente e gostei muito da qualidade do maiô! O tecido é confortável, veste super bem no corpo e tem um acabamento muito bonito."</p>
+                        <a href="../maios/maios.html" class="depoimento__link">VEJA O PRODUTO</a>
+                    </article>
+                    <article class="depoimento">
+                        <img src="../img/modelo-2.png" alt="Cliente 2" class="depoimento__foto">
+                        <p class="depoimento__texto">"Adorei a touca de natação! Ela é confortável, fácil de colocar e não aperta demais a cabeça. O material é de ótima qualidade e protege bem o cabelo durante os treinos."</p>
+                        <a href="../maios/maios.html" class="depoimento__link">VEJA O PRODUTO</a>
+                    </article>
+                    <article class="depoimento">
+                        <img src="../img/modelo-3.png" alt="Cliente 3" class="depoimento__foto">
+                        <p class="depoimento__texto">"O maiô superou minhas expectativas! O tecido é macio, confortável e se ajusta perfeitamente ao corpo. Achei o design muito bonito e elegante, além de dar bastante segurança para nadar."</p>
+                        <a href="../maios/maios.html" class="depoimento__link">VEJA O PRODUTO</a>
+                    </article>
+                </div>
+
+                <button class="carrossel__seta" id="setaDir" aria-label="Próximo"><svg><use href="#i-direita"/></svg></button>
+            </div>
+        </section>
+
+        <!-- ===== MODA PRAIA ===== -->
+        <section class="moda" id="moda">
+            <img src="../img/mulher-de-costas.png" alt="Nadadora se alongando" class="moda__imagem">
+            <div class="moda__texto">
+                <h2 class="moda__titulo">Moda praia esportiva com estilo e performance</h2>
+                <p class="moda__descricao">Na loja online da Morelli, você encontra maiôs, biquínis, sungas e acessórios pensados para o público infantil, com tecidos de alta performance que garantem conforto, liberdade de movimento e durabilidade, ideais para brincar na praia, piscina ou praticar esportes aquáticos.<br>As peças são cuidadosamente desenhadas para proporcionar proteção solar, secagem rápida e ajuste perfeito, sem abrir mão de cores vibrantes, estampas divertidas e design moderno, tornando cada momento de diversão ainda mais especial.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape" id="rodape">
+        <div class="rodape__conteudo">
+            <nav class="rodape__links" aria-label="Rodapé">
+                <a href="../maios/maios.html">Maiôs</a>
+                <a href="../equipamentos/equipamentos.html">Equipamentos</a>
+                <a href="../toucas/toucas.html">Toucas</a>
+                <a href="../oculos/oculos.html">Óculos</a>
+            </nav>
+
+            <div class="rodape__social">
+                <h2 class="rodape__titulo">Nos acompanhe</h2>
+                <div class="rodape__redes">
+                    <a href="#" class="icone" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+                    <a href="#" class="icone" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+                </div>
+                <a href="../contato/contato.html" class="botao-escuro">Parcerias &gt;</a>
+            </div>
+
+            <div class="rodape__marca">
+                <img src="../img/logo.png" alt="Morelli">
+                <p>Inspira &amp; Conecta</p>
+            </div>
+        </div>
+        <p class="rodape__direitos">Todos os Direitos reservados a Morelli ©</p>
+    </footer>
+
+<script src="landing-page.js"></script>
+</body>
+</html>

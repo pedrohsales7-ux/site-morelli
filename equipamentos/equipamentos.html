@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maiôs | Morelli</title>
+<link href="equipamentos.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- CABEÇALHO -->
+<div class="site-header">
+<div class="navbar">
+<div class="header-main">
+<!-- LOGO -->
+<div class="brand">
+<a href="../landing-page/landing-page.html"><img alt="Morelli" src="../img/logo.png"/></a>
+</div>
+<!-- PESQUISA -->
+<div class="search-container">
+<input placeholder="O que você está procurando?" type="text"/>
+</div>
+<!-- ÍCONES -->
+<div class="header-actions">
+<div>
+<a class="header-icon" href="../meus-pedidos/meus-pedidos.html">
+<img alt="Sacola" src="../img/icone-sacola.png"/>
+</a>
+</div>
+<div>
+<a class="header-icon" href="../carrinho/carrinho.html">
+<img alt="Carrinho" src="../img/icone-carrinho.png"/>
+<span id="contador-carrinho">0</span>
+</a>
+</div>
+<a class="header-icon" href="../favoritos/favoritos.html" aria-label="Favoritos">
+<img alt="Favoritos" src="../img/icone-favoritos.png"/>
+</a>
+<a class="header-icon profile-icon" href="../index.html" aria-label="Minha conta">
+<img alt="Perfil" src="../img/icone-usuario.png"/>
+</a>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<div class="main-nav">
+<a class="nav-item" href="../maios/maios.html">MAIÔS</a>
+<a class="nav-item" href="../toucas/toucas.html">TOUCAS</a>
+<a class="nav-item" href="../óculos/óculos.html">ÓCULOS</a>
+<a class="nav-item" href="../equipamentos/equipamentos.html">EQUIPAMENTOS</a>
+<a class="nav-item" href="../contato/contato.html">CONTATO</a>
+</div>
+</div>
+<!-- FAIXA DE PROMOÇÃO -->
+<div class="promo-bar" role="note" aria-label="50% de desconto">
+<div class="promo-track">
+<div class="promo-group">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+<div class="promo-group" aria-hidden="true">
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+<span>50% DE DESCONTO ✦</span>
+</div>
+</div>
+</div>
+<!-- BANNER PRINCIPAL -->
+<div class="banner">
+<div class="banner-content">
+<div class="banner-text">
+<h1>
+                    OFERTAS
+                    <br/>
+                    IMPERDÍVEIS
+                </h1>
+<p>
+                    Encontre produtos de natação com ofertas especiais.
+                    Aproveite nossas promoções e escolha os melhores
+                    produtos para acompanhar você na piscina.
+                </p>
+</div>
+<div class="banner-image">
+<img alt="Nadador usando equipamentos de natação" src="../img/imagen-principal.png"/>
+</div>
+</div>
+</div>
+<!-- CONTEÚDO DOS PRODUTOS -->
+<div class="products-content">
+<!-- CATEGORIAS -->
+<div class="categories">
+<button class="category-button active" data-filtro="todos">
+                Todos
+            </button>
+<button class="category-button" data-filtro="alto-ritmo">
+                ﹀ alto ritmo
+            </button>
+<button class="category-button" data-filtro="baixo-ritmo">
+                ﹀ baixo ritmo
+            </button>
+<button class="category-button" data-filtro="competicoes">
+                ﹀ competições
+            </button>
+<button class="category-button" data-filtro="casual">
+                ﹀ casual
+            </button>
+</div>
+<!-- LISTA DE PRODUTOS -->
+<div class="products-grid">
+<!-- PRODUTO 1 -->
+<div class="product-card" data-categoria="alto-ritmo">
+<a aria-label="Ver informações de Prancha Arena - Rosa" class="product-image" href="../produto/produto.html?produto=prancha-arena-rosa"><img alt="Maiô azul marinho" src="../img/prancha.png"/></a>
+<div class="product-info">
+<h2>Prancha Arena - Rosa</h2>
+<p class="product-description">
+                        Coleção Arena &amp; Morelli.
+                    </p>
+<p class="product-price">R$ 89,90</p>
+<button class="add-cart">
+<span>＋</span> Adicionar ao carrinho
+                        </button>
+
+</div>
+</div>
+<!-- PRODUTO 2 -->
+<div class="product-card" data-categoria="baixo-ritmo">
+<a aria-label="Ver informações de Nadadeira Pato - Morelli" class="product-image" href="../produto/produto.html?produto=nadadeira-pato-morelli"><img alt="Maiô preto" src="../img/nadadeira-pato.png"/></a>
+<div class="product-info">
+<h2>Nadadeira Pato - Morelli</h2>
+<p class="product-description">
+                        Coleção Speedo &amp; Morelli
+                    </p>
+<p class="product-price">R$ 89,90</p>
+<button class="add-cart">
+<span>＋</span> Adicionar ao carrinho
+                        </button>
+
+</div>
+</div>
+<!-- PRODUTO 3 -->
+<div class="product-card" data-categoria="competicoes">
+<a aria-label="Ver informações de Palmar moal - Morelli" class="product-image" href="../produto/produto.html?produto=palmar-moal-morelli"><img alt="Maiô preto para natação" src="../img/palmar.png"/></a>
+<div class="product-info">
+<h2>Palmar moal - Morelli</h2>
+<p class="product-description">
+                        perfeito para aprimoração
+                    </p>
+<p class="product-price">R$ 99,90</p>
+<button class="add-cart">
+<span>＋</span> Adicionar ao carrinho
+                        </button>
+
+</div>
+</div>
+</div>
+</div>
+<!-- RODAPÉ -->
+<div class="site-footer">
+<div class="footer-content">
+<!-- LINKS -->
+<div class="footer-links">
+<div>
+<a href="#">MAIÔS</a>
+<a href="#">TOUCAS</a>
+</div>
+<div>
+<a href="#">EQUIPAMENTOS</a>
+<a href="#">ÓCULOS</a>
+</div>
+</div>
+<!-- REDES SOCIAIS -->
+<div class="footer-social">
+<h3>NOS ACOMPANHE</h3>
+<div class="social-icons">
+<span>◎</span>
+<span>f</span>
+</div>
+<button class="partnership-button">
+                    Parcerias →
+                </button>
+</div>
+<!-- LOGO -->
+<div class="footer-brand">
+<img alt="Logo Morelli" src="../img/logo.png"/>
+<p>Inspira &amp; Conecta</p>
+</div>
+</div>
+<div class="footer-bottom">
+            Todos os Direitos reservados à Morelli ©
+        </div>
+</div>
+<script src="equipamentos.js"></script>
+</body>
+</html>
